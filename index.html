@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>2027 Compass — Goal, Rhythm & Adventure Tracker</title>
+
+  <style>
+
+    :root {
+
+      --bg: #0f1115;
+
+      --surface: #171b22;
+
+      --surface-2: #1f242e;
+
+      --border: #2c3340;
+
+      --text: #eef2f7;
+
+      --muted: #9aa4b2;
+
+      --accent: #38bdf8;
+
+      --weekend: #221d33;
+
+      --holiday: #332419;
+
+    }
+
+
+
+    * {
+
+      box-sizing: border-box;
+
+      margin: 0;
+
+      padding: 0;
+
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    }
+
+
+
+    body {
+
+      background: var(--bg);
+
+      color: var(--text);
+
+      line-height: 1.5;
+
+      padding: 20px;
+
+    }
+
+
+
+    .app {
+
+      max-width: 1260px;
+
+      margin: 0 auto;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 18px;
+
+    }
+
+
+
+    header {
+
+      background: var(--surface);
+
+      border: 1px solid var(--border);
+
+      border-radius: 16px;
+
+      padding: 18px 22px;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 14px;
+
+    }
+
+
+
+    .brand h1 {
+
+      font-size: 1.45rem;
+
+      letter-spacing: -0.02em;
+
+    }
+
+
+
+    .brand p {
+
+      color: var(--muted);
+
+      font-size: 0.88rem;
+
+    }
+
+
+
+    .controls {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      align-items: center;
+
+    }
+
+
+
+    button, select, input, textarea {
+
+      background: var(--surface-2);
+
+      color: var(--text);
+
+      border: 1px solid var(--border);
+
+      border-radius: 10px;
+
+      padding: 8px 12px;
+
+      font-size: 0.86rem;
+
+    }
+
+
+
+    button {
+
+      cursor: pointer;
+
+      transition: border-color 0.15s ease, background 0.15s ease;
+
+    }
+
+
+
+    button:hover, button.active-tab {
+
+      border-color: var(--accent);
+
+    }
+
+
+
+    button.active-tab {
+
+      background: rgba(56, 189, 248, 0.16);
+
+      color: #bae6fd;
+
+      font-weight: 600;
+
+    }
+
+
+
+    button.primary {
+
+      background: var(--accent);
+
+      color: #07131a;
+
+      border-color: var(--accent);
+
+      font-weight: 600;
+
+    }
+
+
+
+    .ticker-bar {
+
+      background: var(--surface);
+
+      border: 1px solid var(--border);
+
+      border-radius: 14px;
+
+      padding: 12px 16px;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 12px;
+
+    }
+
+
+
+    .ticker-pill {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      background: var(--surface-2);
+
+      border: 1px solid var(--border);
+
+      padding: 6px 12px;
+
+      border-radius: 999px;
+
+      font-size: 0.85rem;
+
+    }
+
+
+
+    .dot {
+
+      width: 9px;
+
+      height: 9px;
+
+      border-radius: 50%;
+
+      background: var(--accent);
+
+    }
+
+
+
+    .two-col {
+
+      display: grid;
+
+      grid-template-columns: 1.25fr 1.15fr;
+
+      gap: 18px;
+
+    }
+
+
+
+    @media (max-width: 920px) {
+
+      .two-col {
+
+        grid-template-columns: 1fr;
+
+      }
+
+    }
+
+
+
+    .panel {
+
+      background: var(--surface);
+
+      border: 1px solid var(--border);
+
+      border-radius: 16px;
+
+      padding: 18px;
+
+    }
+
+
+
+    .panel-header {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      margin-bottom: 14px;
+
+      gap: 10px;
+
+      flex-wrap: wrap;
+
+    }
+
+
+
+    .panel-header h2 {
+
+      font-size: 1.05rem;
+
+    }
+
+
+
+    .tag {
+
+      display: inline-block;
+
+      font-size: 0.72rem;
+
+      padding: 2px 8px;
+
+      border-radius: 999px;
+
+      background: rgba(255, 255, 255, 0.07);
+
+      color: var(--muted);
+
+      width: fit-content;
+
+    }
+
+
+
+    .week-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(7, 1fr);
+
+      gap: 8px;
+
+      margin-bottom: 12px;
+
+    }
+
+
+
+    @media (max-width: 720px) {
+
+      .week-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+      }
+
+    }
+
+
+
+    .day-card {
+
+      background: var(--surface-2);
+
+      border: 1px solid var(--border);
+
+      border-radius: 12px;
+
+      padding: 10px;
+
+      font-size: 0.78rem;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 5px;
+
+    }
+
+
+
+    .day-card.weekend {
+
+      background: var(--weekend);
+
+      border-color: #5b4b8a;
+
+    }
+
+
+
+    .day-name {
+
+      font-weight: 700;
+
+      font-size: 0.85rem;
+
+    }
+
+
+
+    .year-strip {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fill, minmax(15px, 1fr));
+
+      gap: 4px;
+
+      margin-top: 8px;
+
+    }
+
+
+
+    .day-cell {
+
+      aspect-ratio: 1;
+
+      border-radius: 4px;
+
+      background: var(--surface-2);
+
+      border: 1px solid transparent;
+
+      font-size: 0.65rem;
+
+      display: grid;
+
+      place-items: center;
+
+      cursor: pointer;
+
+    }
+
+
+
+    .day-cell.wknd {
+
+      background: #28213d;
+
+    }
+
+
+
+    .day-cell.hol {
+
+      background: #422b18;
+
+      border-color: #f59e0b;
+
+      color: #fde68a;
+
+      font-weight: 700;
+
+    }
+
+
+
+    .day-cell.selected {
+
+      border-color: var(--accent);
+
+      box-shadow: 0 0 0 1px var(--accent);
+
+    }
+
+
+
+    .legend {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 14px;
+
+      font-size: 0.78rem;
+
+      color: var(--muted);
+
+      margin-top: 10px;
+
+    }
+
+
+
+    .tiles-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+      gap: 16px;
+
+    }
+
+
+
+    .goal-tile {
+
+      background: var(--surface);
+
+      border: 1px solid var(--border);
+
+      border-top: 4px solid var(--tile-color, var(--accent));
+
+      border-radius: 16px;
+
+      padding: 16px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 12px;
+
+    }
+
+
+
+    .tile-top {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: flex-start;
+
+      gap: 10px;
+
+    }
+
+
+
+    .tile-title {
+
+      font-size: 1rem;
+
+      font-weight: 700;
+
+    }
+
+
+
+    .tile-sub {
+
+      font-size: 0.8rem;
+
+      color: var(--muted);
+
+      margin-top: 2px;
+
+    }
+
+
+
+    .progress-wrap {
+
+      height: 7px;
+
+      background: var(--surface-2);
+
+      border-radius: 999px;
+
+      overflow: hidden;
+
+    }
+
+
+
+    .progress-bar {
+
+      height: 100%;
+
+      background: var(--tile-color, var(--accent));
+
+      transition: width 0.25s ease;
+
+    }
+
+
+
+    .horizon-box {
+
+      background: var(--surface-2);
+
+      border: 1px solid var(--border);
+
+      border-radius: 12px;
+
+      padding: 10px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 6px;
+
+    }
+
+
+
+    .horizon-label {
+
+      font-size: 0.74rem;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.04em;
+
+      color: var(--muted);
+
+      font-weight: 700;
+
+    }
+
+
+
+    .task-list {
+
+      list-style: none;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 7px;
+
+    }
+
+
+
+    .task-item {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 8px;
+
+      background: var(--surface-2);
+
+      padding: 7px 10px;
+
+      border-radius: 10px;
+
+      font-size: 0.85rem;
+
+    }
+
+
+
+    .task-item label {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      cursor: pointer;
+
+      flex: 1;
+
+    }
+
+
+
+    .task-item.done span {
+
+      text-decoration: line-through;
+
+      color: var(--muted);
+
+    }
+
+
+
+    .add-row {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+
+    }
+
+
+
+    .add-row input {
+
+      flex: 1;
+
+      min-width: 140px;
+
+    }
+
+
+
+    .custom-box {
+
+      display: none;
+
+      background: var(--surface-2);
+
+      border: 1px dashed var(--border);
+
+      border-radius: 12px;
+
+      padding: 10px;
+
+      gap: 8px;
+
+      flex-direction: column;
+
+    }
+
+
+
+    .custom-box.active {
+
+      display: flex;
+
+    }
+
+
+
+    .summary-stats {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+      gap: 10px;
+
+      margin-bottom: 14px;
+
+    }
+
+
+
+    .stat-card {
+
+      background: var(--surface-2);
+
+      border: 1px solid var(--border);
+
+      border-radius: 12px;
+
+      padding: 12px;
+
+    }
+
+
+
+    .stat-value {
+
+      font-size: 1.25rem;
+
+      font-weight: 700;
+
+      margin-top: 2px;
+
+    }
+
+
+
+    .summary-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+      gap: 12px;
+
+    }
+
+
+
+    .summary-card {
+
+      background: var(--surface-2);
+
+      border: 1px solid var(--border);
+
+      border-left: 4px solid var(--tile-color, var(--accent));
+
+      border-radius: 12px;
+
+      padding: 12px 14px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 8px;
+
+      font-size: 0.85rem;
+
+    }
+
+
+
+    .completed-list {
+
+      list-style: none;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 5px;
+
+      font-size: 0.82rem;
+
+    }
+
+
+
+    .completed-list li {
+
+      color: var(--text);
+
+      padding-left: 14px;
+
+      position: relative;
+
+    }
+
+
+
+    .completed-list li::before {
+
+      content: "✓";
+
+      position: absolute;
+
+      left: 0;
+
+      color: #4ade80;
+
+      font-weight: 700;
+
+    }
+
+
+
+    .log-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+      gap: 10px;
+
+      margin-top: 12px;
+
+    }
+
+
+
+    .log-card {
+
+      background: var(--surface-2);
+
+      border: 1px solid var(--border);
+
+      border-radius: 12px;
+
+      padding: 12px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 5px;
+
+      font-size: 0.84rem;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="app">
+
+    <header>
+
+      <div class="brand">
+
+        <h1>2027 Compass</h1>
+
+        <p>365 Days · 24h/Day · Mon–Fri 8am–5pm · Mon–Wed Commute (30+30m) · Thu–Fri WFH</p>
+
+      </div>
+
+      <div class="controls">
+
+        <button id="viewWeeklyBtn" class="active-tab" data-view="weekly">Weekly Focus</button>
+
+        <button id="viewMonthlyBtn" data-view="monthly">Monthly View</button>
+
+        <button id="viewYearlyBtn" data-view="yearly">Yearly View</button>
+
+        <button id="viewSummaryBtn" data-view="summary">Weekly Summary</button>
+
+        <select id="monthSelect" aria-label="Select Month"></select>
+
+        <button id="toggleCustomizeBtn">Customize Tiles</button>
+
+        <button id="exportJsonBtn">Export JSON</button>
+
+        <button id="importJsonBtn">Import JSON</button>
+
+        <input type="file" id="importFileInput" accept="application/json,.json" style="display:none;" />
+
+        <button id="resetBtn">Reset</button>
+
+      </div>
+
+    </header>
+
+
+
+    <section class="ticker-bar" aria-label="Weekly Completion Ticker">
+
+      <div class="ticker-pill">
+
+        <span class="dot"></span>
+
+        <strong id="tickerPct">0% Weekly Done</strong>
+
+        <span id="tickerCount">(0/0 tasks)</span>
+
+      </div>
+
+      <div id="tickerMessage" style="font-size: 0.88rem; color: var(--muted);">
+
+        Tick a weekly task to update the live completion ticker.
+
+      </div>
+
+      <button id="nextTickerBtn">Cycle Completed Feed</button>
+
+    </section>
+
+
+
+    <section class="two-col">
+
+      <div class="panel">
+
+        <div class="panel-header">
+
+          <h2>Weekly Work & Commute Rhythm</h2>
+
+          <span class="tag">24 Hours / Day</span>
+
+        </div>
+
+        <div class="week-grid">
+
+          <div class="day-card">
+
+            <div class="day-name">Mon</div>
+
+            <span class="tag">8am–5pm Work</span>
+
+            <small style="color:var(--muted);">30m in / 30m out</small>
+
+            <small style="color:var(--muted);">Light evening block</small>
+
+          </div>
+
+          <div class="day-card">
+
+            <div class="day-name">Tue</div>
+
+            <span class="tag">8am–5pm Work</span>
+
+            <small style="color:var(--muted);">30m in / 30m out</small>
+
+            <small style="color:var(--muted);">Light evening block</small>
+
+          </div>
+
+          <div class="day-card">
+
+            <div class="day-name">Wed</div>
+
+            <span class="tag">8am–5pm Work</span>
+
+            <small style="color:var(--muted);">30m in / 30m out</small>
+
+            <small style="color:var(--muted);">Light evening block</small>
+
+          </div>
+
+          <div class="day-card">
+
+            <div class="day-name">Thu</div>
+
+            <span class="tag">8am–5pm WFH</span>
+
+            <small style="color:var(--muted);">No commute</small>
+
+            <small style="color:var(--muted);">Extra skill/gym slot</small>
+
+          </div>
+
+          <div class="day-card">
+
+            <div class="day-name">Fri</div>
+
+            <span class="tag">8am–5pm WFH</span>
+
+            <small style="color:var(--muted);">No commute</small>
+
+            <small style="color:var(--muted);">Extra skill/gym slot</small>
+
+          </div>
+
+          <div class="day-card weekend">
+
+            <div class="day-name">Sat</div>
+
+            <span class="tag">Weekend</span>
+
+            <small style="color:var(--muted);">Trails & film roll</small>
+
+            <small style="color:var(--muted);">New skill / hobbies</small>
+
+          </div>
+
+          <div class="day-card weekend">
+
+            <div class="day-name">Sun</div>
+
+            <span class="tag">Weekend</span>
+
+            <small style="color:var(--muted);">Reset & plan week</small>
+
+            <small style="color:var(--muted);">Prep & recovery</small>
+
+          </div>
+
+        </div>
+
+        <div id="selectedDayInfo" style="font-size: 0.85rem; color: var(--muted);"></div>
+
+      </div>
+
+
+
+      <div class="panel">
+
+        <div class="panel-header">
+
+          <h2 id="calendarMonthTitle">January 2027 — 365-Day Map</h2>
+
+          <span class="tag">US Federal Holidays</span>
+
+        </div>
+
+        <div id="yearStrip" class="year-strip"></div>
+
+        <div class="legend">
+
+          <span>■ Weekday</span>
+
+          <span style="color:#c4b5fd;">■ Weekend (Sat/Sun)</span>
+
+          <span style="color:#fde68a;">■ US Federal Holiday</span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <section id="weeklySummaryPanel" class="panel" style="display:none;"></section>
+
+
+
+    <section id="tilesGrid" class="tiles-grid"></section>
+
+
+
+    <section class="panel">
+
+      <div class="panel-header">
+
+        <h2>Film Photography Roll & Mountain Trail Hike Log</h2>
+
+        <span class="tag">2027 Adventure Log</span>
+
+      </div>
+
+      <form id="adventureForm" class="add-row">
+
+        <input type="text" id="trailInput" placeholder="Mountain trail / hike spot (e.g., Ridge Loop Trail)" required />
+
+        <input type="text" id="filmInput" placeholder="Film stock / roll note (e.g., 35mm ISO 400 · Roll #1)" required />
+
+        <input type="text" id="dateLogInput" placeholder="Date / condition (e.g., Sat · Clear skies)" />
+
+        <button type="submit" class="primary">Log Outing</button>
+
+      </form>
+
+      <div id="adventureLog" class="log-grid"></div>
+
+    </section>
+
+  </div>
+
+
+
+  <script>
+
+    const STORAGE_KEY = "compass_2027_v2";
+
+
+
+    const US_HOLIDAYS_2027 = {
+
+      "2027-01-01": "New Year's Day",
+
+      "2027-01-18": "Martin Luther King Jr. Day",
+
+      "2027-02-15": "Washington's Birthday (Presidents' Day)",
+
+      "2027-05-31": "Memorial Day",
+
+      "2027-06-18": "Juneteenth National Independence Day (Observed)",
+
+      "2027-06-19": "Juneteenth National Independence Day",
+
+      "2027-07-05": "Independence Day (Observed)",
+
+      "2027-09-06": "Labor Day",
+
+      "2027-10-11": "Columbus Day",
+
+      "2027-11-11": "Veterans Day",
+
+      "2027-11-25": "Thanksgiving Day",
+
+      "2027-12-24": "Christmas Day (Observed)",
+
+      "2027-12-25": "Christmas Day"
+
+    };
+
+
+
+    const MONTH_NAMES = [
+
+      "January", "February", "March", "April", "May", "June",
+
+      "July", "August", "September", "October", "November", "December"
+
+    ];
+
+
+
+    const DEFAULT_GOALS = [
+
+      {
+
+        id: "finance",
+
+        title: "1. Financial Freedom",
+
+        subtitle: "Plan entire budget across 2027",
+
+        color: "#22c55e",
+
+        yearlyGoal: "Maintain a complete 2027 budget plan and clear savings milestones.",
+
+        monthlyGoal: "Audit monthly categories, spending limits, and savings progress.",
+
+        tasks: [
+
+          { id: "f1", text: "Outline full budget categories for this month", done: false },
+
+          { id: "f2", text: "Check weekly expenses against budget plan", done: false }
+
+        ]
+
+      },
+
+      {
+
+        id: "fitness",
+
+        title: "2. Fitness Goals",
+
+        subtitle: "Run + Gym around WFH & commute",
+
+        color: "#38bdf8",
+
+        yearlyGoal: "Build steady running stamina and strength consistency all 365 days.",
+
+        monthlyGoal: "Hit monthly run and gym targets without overloading commute nights.",
+
+        tasks: [
+
+          { id: "fit1", text: "Gym sessions (use WFH or post-work slots)", done: false },
+
+          { id: "fit2", text: "Run sessions (outdoor or treadmill)", done: false }
+
+        ]
+
+      },
+
+      {
+
+        id: "career",
+
+        title: "3. Career Goals",
+
+        subtitle: "Certifications · ASP.NET Core · Angular",
+
+        color: "#a855f7",
+
+        yearlyGoal: "Earn target certifications and ship ASP.NET Core + Angular projects.",
+
+        monthlyGoal: "Finish one technical module and practice exam questions.",
+
+        tasks: [
+
+          { id: "c1", text: "ASP.NET Core / Angular hands-on block", done: false },
+
+          { id: "c2", text: "Certification study & practice set", done: false }
+
+        ]
+
+      },
+
+      {
+
+        id: "personal",
+
+        title: "4. Personal Goals",
+
+        subtitle: "Buy a car · Adopt a pet · Japanese · New things",
+
+        color: "#f59e0b",
+
+        yearlyGoal: "Advance car and pet readiness, build Japanese skills, and try new things.",
+
+        monthlyGoal: "Complete monthly prep checklist and steady Japanese study.",
+
+        tasks: [
+
+          { id: "p1", text: "Japanese practice (kana, vocabulary, listening)", done: false },
+
+          { id: "p2", text: "One step toward car / pet / new personal habit", done: false }
+
+        ]
+
+      },
+
+      {
+
+        id: "adventure",
+
+        title: "5. Adventure & Exploration",
+
+        subtitle: "Hikes · Mountain trails · Nature · Film photos",
+
+        color: "#f97316",
+
+        yearlyGoal: "Explore mountain trails and nature while shooting film camera rolls.",
+
+        monthlyGoal: "Take at least one trail hike and shoot film frames.",
+
+        tasks: [
+
+          { id: "a1", text: "Plan or hike a trail / nature spot", done: false },
+
+          { id: "a2", text: "Shoot film frames & log roll notes", done: false }
+
+        ]
+
+      },
+
+      {
+
+        id: "learn2",
+
+        title: "6. Learn 2 New Things in 2027",
+
+        subtitle: "Two distinct new skills this year",
+
+        color: "#ec4899",
+
+        yearlyGoal: "Learn New Skill #1 and New Skill #2 with real practice projects.",
+
+        monthlyGoal: "Complete monthly skill milestones and mini-demos.",
+
+        tasks: [
+
+          { id: "l1", text: "Practice New Skill #1 this week", done: false },
+
+          { id: "l2", text: "Advance New Skill #2 plan or practice", done: false }
+
+        ]
+
+      }
+
+    ];
+
+
+
+    const DEFAULT_LOGS = [
+
+      {
+
+        id: "log1",
+
+        trail: "Sample Mountain Overlook Trail",
+
+        film: "35mm Color Film · Roll #01",
+
+        date: "2027 Planning Entry"
+
+      }
+
+    ];
+
+
+
+    let state = loadState();
+
+    let customizeMode = false;
+
+    let tickerIndex = 0;
+
+
+
+    function createDefaultState() {
+
+      return {
+
+        viewMode: "weekly",
+
+        selectedMonth: 0,
+
+        selectedDate: "2027-01-01",
+
+        goals: JSON.parse(JSON.stringify(DEFAULT_GOALS)),
+
+        logs: JSON.parse(JSON.stringify(DEFAULT_LOGS))
+
+      };
+
+    }
+
+
+
+    function normalizeState(parsed) {
+
+      const base = createDefaultState();
+
+      if (!parsed || typeof parsed !== "object") return base;
+
+      const validViews = ["weekly", "monthly", "yearly", "summary"];
+
+      const viewMode = validViews.includes(parsed.viewMode) ? parsed.viewMode : base.viewMode;
+
+      const selectedMonth = Number.isInteger(parsed.selectedMonth) && parsed.selectedMonth >= 0 && parsed.selectedMonth <= 11
+
+        ? parsed.selectedMonth
+
+        : base.selectedMonth;
+
+      const selectedDate = typeof parsed.selectedDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(parsed.selectedDate)
+
+        ? parsed.selectedDate
+
+        : base.selectedDate;
+
+      const goals = Array.isArray(parsed.goals) && parsed.goals.length > 0 ? parsed.goals : base.goals;
+
+      const logs = Array.isArray(parsed.logs) ? parsed.logs : base.logs;
+
+      return { viewMode, selectedMonth, selectedDate, goals, logs };
+
+    }
+
+
+
+    function loadState() {
+
+      try {
+
+        const raw = localStorage.getItem(STORAGE_KEY);
+
+        if (raw) return normalizeState(JSON.parse(raw));
+
+      } catch (e) {}
+
+      return createDefaultState();
+
+    }
+
+
+
+    function saveState() {
+
+      try {
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+      } catch (e) {}
+
+    }
+
+
+
+    function exportJsonBackup() {
+
+      const payload = {
+
+        app: "2027 Compass",
+
+        exportedAt: new Date().toISOString(),
+
+        data: state
+
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+
+      a.href = url;
+
+      a.download = "compass-2027-backup.json";
+
+      document.body.appendChild(a);
+
+      a.click();
+
+      a.remove();
+
+      URL.revokeObjectURL(url);
+
+    }
+
+
+
+    function importJsonBackup(file) {
+
+      const reader = new FileReader();
+
+      reader.onload = () => {
+
+        try {
+
+          const parsed = JSON.parse(String(reader.result || "{}"));
+
+          const candidate = parsed && typeof parsed === "object" && parsed.data && typeof parsed.data === "object"
+
+            ? parsed.data
+
+            : parsed;
+
+          if (!candidate || !Array.isArray(candidate.goals)) {
+
+            alert("Invalid 2027 Compass JSON file: missing goals array.");
+
+            return;
+
+          }
+
+          state = normalizeState(candidate);
+
+          tickerIndex = 0;
+
+          saveState();
+
+          renderAll();
+
+          alert("2027 Compass backup restored.");
+
+        } catch (err) {
+
+          alert("Could not read JSON file. Please choose a valid JSON backup.");
+
+        }
+
+      };
+
+      reader.readAsText(file);
+
+    }
+
+
+
+    function formatISO(date) {
+
+      const y = date.getFullYear();
+
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+
+      const d = String(date.getDate()).padStart(2, "0");
+
+      return `${y}-${m}-${d}`;
+
+    }
+
+
+
+    function getAll2027Days() {
+
+      const days = [];
+
+      const cur = new Date(2027, 0, 1);
+
+      while (cur.getFullYear() === 2027) {
+
+        days.push(new Date(cur));
+
+        cur.setDate(cur.getDate() + 1);
+
+      }
+
+      return days;
+
+    }
+
+
+
+    const ALL_DAYS_2027 = getAll2027Days();
+
+
+
+    function escapeHtml(str) {
+
+      return String(str)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;");
+
+    }
+
+
+
+    function renderViewButtons() {
+
+      document.querySelectorAll("button[data-view]").forEach(btn => {
+
+        btn.classList.toggle("active-tab", btn.dataset.view === state.viewMode);
+
+      });
+
+    }
+
+
+
+    function renderMonthSelect() {
+
+      const sel = document.getElementById("monthSelect");
+
+      sel.innerHTML = MONTH_NAMES.map((name, idx) =>
+
+        `<option value="${idx}" ${idx === state.selectedMonth ? "selected" : ""}>${name} 2027</option>`
+
+      ).join("");
+
+    }
+
+
+
+    function renderCalendar() {
+
+      const monthIdx = Number(state.selectedMonth);
+
+      document.getElementById("calendarMonthTitle").textContent =
+
+        `${MONTH_NAMES[monthIdx]} 2027 — 365-Day Year View`;
+
+
+
+      const strip = document.getElementById("yearStrip");
+
+      const monthDays = ALL_DAYS_2027.filter(d => d.getMonth() === monthIdx);
+
+
+
+      strip.innerHTML = monthDays.map(d => {
+
+        const iso = formatISO(d);
+
+        const dow = d.getDay();
+
+        const isWknd = dow === 0 || dow === 6;
+
+        const hol = US_HOLIDAYS_2027[iso];
+
+        const cls = [
+
+          "day-cell",
+
+          isWknd ? "wknd" : "",
+
+          hol ? "hol" : "",
+
+          state.selectedDate === iso ? "selected" : ""
+
+        ].filter(Boolean).join(" ");
+
+        return `<div class="${cls}" data-iso="${iso}" title="${iso}${hol ? " — " + hol : ""}">${d.getDate()}</div>`;
+
+      }).join("");
+
+
+
+      strip.querySelectorAll(".day-cell").forEach(cell => {
+
+        cell.addEventListener("click", () => {
+
+          state.selectedDate = cell.dataset.iso;
+
+          saveState();
+
+          renderCalendar();
+
+          renderSelectedDayInfo();
+
+        });
+
+      });
+
+
+
+      renderSelectedDayInfo();
+
+    }
+
+
+
+    function renderSelectedDayInfo() {
+
+      const [y, m, d] = state.selectedDate.split("-").map(Number);
+
+      const dt = new Date(y, m - 1, d);
+
+      const dow = dt.getDay();
+
+      const dayLabel = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][dow];
+
+      const hol = US_HOLIDAYS_2027[state.selectedDate];
+
+
+
+      let block = "Weekend (Sat/Sun) — Great for mountain trails, film rolls, and weekly reset.";
+
+      if (dow >= 1 && dow <= 3) {
+
+        block = "Workday (8am–5pm) + Mon–Wed Commute (30 min each way). Keep evening plans light.";
+
+      } else if (dow === 4 || dow === 5) {
+
+        block = "Workday (8am–5pm) — WFH (Thu–Fri, no commute). Extra time available.";
+
+      }
+
+
+
+      document.getElementById("selectedDayInfo").innerHTML =
+
+        `<strong>${state.selectedDate} (${dayLabel})</strong> · ${block}` +
+
+        (hol ? ` <span style="color:#fde68a;">· US Federal Holiday: ${hol}</span>` : "");
+
+    }
+
+
+
+    function updateTicker() {
+
+      const allTasks = state.goals.flatMap(g => (g.tasks || []).map(t => ({ ...t, goalTitle: g.title })));
+
+      const done = allTasks.filter(t => t.done);
+
+      const total = allTasks.length;
+
+      const pct = total ? Math.round((done.length / total) * 100) : 0;
+
+
+
+      document.getElementById("tickerPct").textContent = `${pct}% Weekly Done`;
+
+      document.getElementById("tickerCount").textContent = `(${done.length}/${total} tasks)`;
+
+
+
+      const msgEl = document.getElementById("tickerMessage");
+
+      if (done.length === 0) {
+
+        msgEl.textContent = "No weekly tasks ticked yet — check one off to feed the live ticker.";
+
+      } else {
+
+        const item = done[tickerIndex % done.length];
+
+        msgEl.textContent = `Ticker [${(tickerIndex % done.length) + 1}/${done.length}]: "${item.text}" (${item.goalTitle})`;
+
+      }
+
+    }
+
+
+
+    function renderWeeklySummary() {
+
+      const summaryPanel = document.getElementById("weeklySummaryPanel");
+
+      const tilesGrid = document.getElementById("tilesGrid");
+
+
+
+      if (state.viewMode !== "summary") {
+
+        summaryPanel.style.display = "none";
+
+        tilesGrid.style.display = "grid";
+
+        return;
+
+      }
+
+
+
+      summaryPanel.style.display = "block";
+
+      tilesGrid.style.display = "none";
+
+
+
+      const categoryStats = state.goals.map(goal => {
+
+        const tasks = Array.isArray(goal.tasks) ? goal.tasks : [];
+
+        const completedTasks = tasks.filter(t => t.done);
+
+        const total = tasks.length;
+
+        const done = completedTasks.length;
+
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        return {
+
+          id: goal.id,
+
+          title: goal.title,
+
+          color: goal.color || "#38bdf8",
+
+          done,
+
+          total,
+
+          pct,
+
+          completedTasks
+
+        };
+
+      });
+
+
+
+      const totalCompleted = categoryStats.reduce((sum, c) => sum + c.done, 0);
+
+      const totalTasks = categoryStats.reduce((sum, c) => sum + c.total, 0);
+
+      const overallPct = totalTasks ? Math.round((totalCompleted / totalTasks) * 100) : 0;
+
+      const categoriesWithWins = categoryStats.filter(c => c.done > 0).length;
+
+
+
+      summaryPanel.innerHTML = `
+
+        <div class="panel-header">
+
+          <h2>Weekly Summary — Completed Tasks by Goal Category</h2>
+
+          <div style="display:flex; gap:8px; align-items:center;">
+
+            <span class="tag">2027 Weekly Rollup</span>
+
+            <button id="backToWeeklyBtn">Back to Weekly Focus</button>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="summary-stats">
+
+          <div class="stat-card">
+
+            <div class="horizon-label">Completed Tasks</div>
+
+            <div class="stat-value">${totalCompleted} / ${totalTasks}</div>
+
+          </div>
+
+          <div class="stat-card">
+
+            <div class="horizon-label">Overall Completion</div>
+
+            <div class="stat-value">${overallPct}%</div>
+
+          </div>
+
+          <div class="stat-card">
+
+            <div class="horizon-label">Active Goal Categories</div>
+
+            <div class="stat-value">${categoriesWithWins} / ${categoryStats.length}</div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="summary-grid">
+
+          ${categoryStats.map(cat => `
+
+            <div class="summary-card" style="--tile-color:${cat.color};">
+
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+
+                <strong>${escapeHtml(cat.title)}</strong>
+
+                <span class="tag">${cat.done}/${cat.total} (${cat.pct}%)</span>
+
+              </div>
+
+              <div class="progress-wrap">
+
+                <div class="progress-bar" style="width:${cat.pct}%;"></div>
+
+              </div>
+
+              ${cat.completedTasks.length > 0 ? `
+
+                <ul class="completed-list">
+
+                  ${cat.completedTasks.map(t => `<li>${escapeHtml(t.text)}</li>`).join("")}
+
+                </ul>
+
+              ` : `
+
+                <div style="color:var(--muted); font-size:0.8rem;">No completed tasks in this category yet.</div>
+
+              `}
+
+            </div>
+
+          `).join("")}
+
+        </div>
+
+      `;
+
+
+
+      const backBtn = document.getElementById("backToWeeklyBtn");
+
+      if (backBtn) {
+
+        backBtn.addEventListener("click", () => {
+
+          state.viewMode = "weekly";
+
+          saveState();
+
+          renderViewButtons();
+
+          renderWeeklySummary();
+
+          renderTiles();
+
+        });
+
+      }
+
+    }
+
+
+
+    function renderTiles() {
+
+      const grid = document.getElementById("tilesGrid");
+
+      if (state.viewMode === "summary") {
+
+        grid.style.display = "none";
+
+        return;
+
+      }
+
+      grid.style.display = "grid";
+
+
+
+      const monthName = MONTH_NAMES[Number(state.selectedMonth)];
+
+
+
+      grid.innerHTML = state.goals.map((goal, idx) => {
+
+        const tasks = Array.isArray(goal.tasks) ? goal.tasks : [];
+
+        const doneCount = tasks.filter(t => t.done).length;
+
+        const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+
+
+
+        return `
+
+          <article class="goal-tile" style="--tile-color:${goal.color || "#38bdf8"};">
+
+            <div class="tile-top">
+
+              <div>
+
+                <div class="tile-title">${escapeHtml(goal.title)}</div>
+
+                <div class="tile-sub">${escapeHtml(goal.subtitle || "")} · ${pct}% weekly</div>
+
+              </div>
+
+              ${customizeMode ? `
+
+                <div style="display:flex; gap:4px;">
+
+                  <button data-move="${idx},-1" title="Move Up">↑</button>
+
+                  <button data-move="${idx},1" title="Move Down">↓</button>
+
+                </div>
+
+              ` : ""}
+
+            </div>
+
+
+
+            <div class="progress-wrap">
+
+              <div class="progress-bar" style="width:${pct}%"></div>
+
+            </div>
+
+
+
+            ${state.viewMode === "yearly" || customizeMode ? `
+
+              <div class="horizon-box">
+
+                <div class="horizon-label">2027 Yearly Goal</div>
+
+                <textarea rows="2" data-yearly-idx="${idx}">${escapeHtml(goal.yearlyGoal || "")}</textarea>
+
+              </div>
+
+            ` : ""}
+
+
+
+            ${state.viewMode === "monthly" || customizeMode ? `
+
+              <div class="horizon-box">
+
+                <div class="horizon-label">${monthName} 2027 Monthly Goal</div>
+
+                <textarea rows="2" data-monthly-idx="${idx}">${escapeHtml(goal.monthlyGoal || "")}</textarea>
+
+              </div>
+
+            ` : ""}
+
+
+
+            <div class="custom-box ${customizeMode ? "active" : ""}">
+
+              <label style="font-size:0.78rem; color:var(--muted);">Tile Accent Color</label>
+
+              <input type="color" value="${goal.color || "#38bdf8"}" data-color-idx="${idx}" />
+
+            </div>
+
+
+
+            <div class="horizon-label">Weekly Checklist</div>
+
+            <ul class="task-list">
+
+              ${tasks.map(task => `
+
+                <li class="task-item ${task.done ? "done" : ""}">
+
+                  <label>
+
+                    <input type="checkbox" ${task.done ? "checked" : ""} data-toggle="${goal.id}:${task.id}" />
+
+                    <span>${escapeHtml(task.text)}</span>
+
+                  </label>
+
+                  <button data-del="${goal.id}:${task.id}" title="Delete task">✕</button>
+
+                </li>
+
+              `).join("")}
+
+            </ul>
+
+
+
+            <form class="add-row" data-add-goal="${goal.id}">
+
+              <input type="text" placeholder="Add a weekly task..." required />
+
+              <button type="submit" class="primary">Add</button>
+
+            </form>
+
+          </article>
+
+        `;
+
+      }).join("");
+
+
+
+      grid.querySelectorAll('input[type="checkbox"][data-toggle]').forEach(cb => {
+
+        cb.addEventListener("change", () => {
+
+          const [gId, tId] = cb.dataset.toggle.split(":");
+
+          const goal = state.goals.find(g => g.id === gId);
+
+          const task = goal?.tasks?.find(t => t.id === tId);
+
+          if (task) {
+
+            task.done = cb.checked;
+
+            saveState();
+
+            renderTiles();
+
+            renderWeeklySummary();
+
+            updateTicker();
+
+          }
+
+        });
+
+      });
+
+
+
+      grid.querySelectorAll("button[data-del]").forEach(btn => {
+
+        btn.addEventListener("click", () => {
+
+          const [gId, tId] = btn.dataset.del.split(":");
+
+          const goal = state.goals.find(g => g.id === gId);
+
+          if (goal && Array.isArray(goal.tasks)) {
+
+            goal.tasks = goal.tasks.filter(t => t.id !== tId);
+
+            saveState();
+
+            renderTiles();
+
+            renderWeeklySummary();
+
+            updateTicker();
+
+          }
+
+        });
+
+      });
+
+
+
+      grid.querySelectorAll("form[data-add-goal]").forEach(form => {
+
+        form.addEventListener("submit", e => {
+
+          e.preventDefault();
+
+          const input = form.querySelector("input");
+
+          const text = input.value.trim();
+
+          if (!text) return;
+
+          const goal = state.goals.find(g => g.id === form.dataset.addGoal);
+
+          if (goal) {
+
+            goal.tasks = Array.isArray(goal.tasks) ? goal.tasks : [];
+
+            goal.tasks.push({ id: "t_" + Date.now(), text, done: false });
+
+            input.value = "";
+
+            saveState();
+
+            renderTiles();
+
+            renderWeeklySummary();
+
+            updateTicker();
+
+          }
+
+        });
+
+      });
+
+
+
+      grid.querySelectorAll("textarea[data-yearly-idx]").forEach(ta => {
+
+        ta.addEventListener("change", () => {
+
+          state.goals[Number(ta.dataset.yearlyIdx)].yearlyGoal = ta.value;
+
+          saveState();
+
+        });
+
+      });
+
+
+
+      grid.querySelectorAll("textarea[data-monthly-idx]").forEach(ta => {
+
+        ta.addEventListener("change", () => {
+
+          state.goals[Number(ta.dataset.monthlyIdx)].monthlyGoal = ta.value;
+
+          saveState();
+
+        });
+
+      });
+
+
+
+      grid.querySelectorAll('input[type="color"][data-color-idx]').forEach(inp => {
+
+        inp.addEventListener("input", () => {
+
+          state.goals[Number(inp.dataset.colorIdx)].color = inp.value;
+
+          saveState();
+
+          renderTiles();
+
+        });
+
+      });
+
+
+
+      grid.querySelectorAll("button[data-move]").forEach(btn => {
+
+        btn.addEventListener("click", () => {
+
+          const [iStr, dStr] = btn.dataset.move.split(",");
+
+          const i = Number(iStr);
+
+          const target = i + Number(dStr);
+
+          if (target >= 0 && target < state.goals.length) {
+
+            const temp = state.goals[i];
+
+            state.goals[i] = state.goals[target];
+
+            state.goals[target] = temp;
+
+            saveState();
+
+            renderTiles();
+
+          }
+
+        });
+
+      });
+
+    }
+
+
+
+    function renderAdventureLog() {
+
+      const container = document.getElementById("adventureLog");
+
+      container.innerHTML = state.logs.map(entry => `
+
+        <div class="log-card">
+
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+
+            <strong>${escapeHtml(entry.trail)}</strong>
+
+            <button data-del-log="${entry.id}" title="Delete entry">✕</button>
+
+          </div>
+
+          <div style="color:#fdba74;">Film: ${escapeHtml(entry.film)}</div>
+
+          <div style="color:var(--muted); font-size:0.78rem;">${escapeHtml(entry.date || "2027 Log")}</div>
+
+        </div>
+
+      `).join("");
+
+
+
+      container.querySelectorAll("button[data-del-log]").forEach(btn => {
+
+        btn.addEventListener("click", () => {
+
+          state.logs = state.logs.filter(item => item.id !== btn.dataset.delLog);
+
+          saveState();
+
+          renderAdventureLog();
+
+        });
+
+      });
+
+    }
+
+
+
+    function renderAll() {
+
+      renderViewButtons();
+
+      renderMonthSelect();
+
+      renderCalendar();
+
+      renderWeeklySummary();
+
+      renderTiles();
+
+      renderAdventureLog();
+
+      updateTicker();
+
+    }
+
+
+
+    document.querySelectorAll("button[data-view]").forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        state.viewMode = btn.dataset.view;
+
+        saveState();
+
+        renderViewButtons();
+
+        renderWeeklySummary();
+
+        renderTiles();
+
+      });
+
+    });
+
+
+
+    document.getElementById("monthSelect").addEventListener("change", e => {
+
+      state.selectedMonth = Number(e.target.value);
+
+      saveState();
+
+      renderCalendar();
+
+      renderTiles();
+
+    });
+
+
+
+    document.getElementById("toggleCustomizeBtn").addEventListener("click", () => {
+
+      customizeMode = !customizeMode;
+
+      renderTiles();
+
+    });
+
+
+
+    document.getElementById("exportJsonBtn").addEventListener("click", exportJsonBackup);
+
+
+
+    const fileInput = document.getElementById("importFileInput");
+
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+
+      fileInput.value = "";
+
+      fileInput.click();
+
+    });
+
+
+
+    fileInput.addEventListener("change", e => {
+
+      const file = e.target.files?.[0];
+
+      if (file) importJsonBackup(file);
+
+    });
+
+
+
+    document.getElementById("nextTickerBtn").addEventListener("click", () => {
+
+      tickerIndex += 1;
+
+      updateTicker();
+
+    });
+
+
+
+    document.getElementById("adventureForm").addEventListener("submit", e => {
+
+      e.preventDefault();
+
+      const trail = document.getElementById("trailInput").value.trim();
+
+      const film = document.getElementById("filmInput").value.trim();
+
+      const date = document.getElementById("dateLogInput").value.trim();
+
+      if (!trail || !film) return;
+
+      state.logs.unshift({
+
+        id: "log_" + Date.now(),
+
+        trail,
+
+        film,
+
+        date
+
+      });
+
+      e.target.reset();
+
+      saveState();
+
+      renderAdventureLog();
+
+    });
+
+
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+
+      state = createDefaultState();
+
+      tickerIndex = 0;
+
+      saveState();
+
+      renderAll();
+
+    });
+
+
+
+    renderAll();
+
+  </script>
+
+</body>
+
+</html>
